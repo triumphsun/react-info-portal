@@ -182,16 +182,28 @@ const AdminPanel: React.FC = () => {
         </Link>
       </div>
 
-      <div style={{ marginBottom: '20px', borderBottom: '1px solid #ddd' }}>
+      <div style={{ marginBottom: '20px', borderBottom: '1px solid var(--border-color)' }}>
         <button 
           onClick={() => setActiveTab('users')} 
-          style={{ padding: '10px 20px', border: 'none', background: activeTab === 'users' ? '#eee' : 'transparent', cursor: 'pointer' }}
+          style={{ 
+            padding: '10px 20px', 
+            border: 'none', 
+            background: activeTab === 'users' ? 'var(--tab-active-bg)' : 'transparent', 
+            color: activeTab === 'users' ? 'var(--tab-text)' : 'var(--text-color)',
+            cursor: 'pointer' 
+          }}
         >
           Users
         </button>
         <button 
           onClick={() => setActiveTab('roles')} 
-          style={{ padding: '10px 20px', border: 'none', background: activeTab === 'roles' ? '#eee' : 'transparent', cursor: 'pointer' }}
+          style={{ 
+            padding: '10px 20px', 
+            border: 'none', 
+            background: activeTab === 'roles' ? 'var(--tab-active-bg)' : 'transparent', 
+            color: activeTab === 'roles' ? 'var(--tab-text)' : 'var(--text-color)',
+            cursor: 'pointer' 
+          }}
         >
           Roles
         </button>
