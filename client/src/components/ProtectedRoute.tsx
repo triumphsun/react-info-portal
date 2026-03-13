@@ -17,7 +17,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) => {
   if (allowedRoles && user) {
     const hasRole = user.roles.some((role) => allowedRoles.includes(role))
     if (!hasRole) {
-      return <Navigate to="/dashboard" replace />
+      return <Navigate to="/home" replace />
     }
   }
 

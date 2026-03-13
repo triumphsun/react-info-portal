@@ -18,14 +18,14 @@ interface RoleDto {
   enabled: boolean
 }
 
-const AdminPanel: React.FC = () => {
+const AccessControlPanel: React.FC = () => {
   const [users, setUsers] = useState<UserDto[]>([])
   const [roles, setRoles] = useState<RoleDto[]>([])
   const [loading, setLoading] = useState(true)
   const [showAddForm, setShowAddForm] = useState(false)
   const [showAddRoleForm, setShowAddRoleForm] = useState(false)
   const [activeTab, setActiveTab] = useState<'users' | 'roles'>('users')
-  
+
   const [newUser, setNewUser] = useState({
     username: '',
     email: '',
@@ -148,9 +148,9 @@ const AdminPanel: React.FC = () => {
   }
 
   const handleToggleEditingRole = (roleName: string) => {
-    setEditingRoles(prev => 
-      prev.includes(roleName) 
-        ? prev.filter(r => r !== roleName) 
+    setEditingRoles((prev) =>
+      prev.includes(roleName)
+        ? prev.filter(r => r !== roleName)
         : [...prev, roleName]
     )
   }
@@ -176,33 +176,33 @@ const AdminPanel: React.FC = () => {
   return (
     <div className="container" style={{ maxWidth: '1000px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1>Admin Control Panel</h1>
-        <Link to="/dashboard" className="btn btn-secondary">
-          Back to Dashboard
+        <h1>Access Control</h1>
+        <Link to="/home" className="btn btn-secondary">
+          Back to Home
         </Link>
       </div>
 
       <div style={{ marginBottom: '20px', borderBottom: '1px solid var(--border-color)' }}>
-        <button 
+        <button
           onClick={() => setActiveTab('users')} 
-          style={{ 
-            padding: '10px 20px', 
-            border: 'none', 
+          style={{
+            padding: '10px 20px',
+            border: 'none',
             background: activeTab === 'users' ? 'var(--tab-active-bg)' : 'transparent', 
             color: activeTab === 'users' ? 'var(--tab-text)' : 'var(--text-color)',
-            cursor: 'pointer' 
+            cursor: 'pointer',
           }}
         >
           Users
         </button>
-        <button 
-          onClick={() => setActiveTab('roles')} 
-          style={{ 
-            padding: '10px 20px', 
-            border: 'none', 
-            background: activeTab === 'roles' ? 'var(--tab-active-bg)' : 'transparent', 
+        <button
+          onClick={() => setActiveTab('roles')}
+          style={{
+            padding: '10px 20px',
+            border: 'none',
+            background: activeTab === 'roles' ? 'var(--tab-active-bg)' : 'transparent',
             color: activeTab === 'roles' ? 'var(--tab-text)' : 'var(--text-color)',
-            cursor: 'pointer' 
+            cursor: 'pointer',
           }}
         >
           Roles
@@ -222,7 +222,15 @@ const AdminPanel: React.FC = () => {
           </div>
 
           {showAddForm && (
-            <div style={{ padding: '20px', border: '1px solid #ddd', borderRadius: '4px', marginTop: '20px', marginBottom: '20px' }}>
+            <div
+              style={{
+                padding: '20px',
+                border: '1px solid #ddd',
+                borderRadius: '4px',
+                marginTop: '20px',
+                marginBottom: '20px',
+              }}
+            >
               <h3>Create New User</h3>
               <form onSubmit={handleCreateUser}>
                 <input
@@ -290,9 +298,9 @@ const AdminPanel: React.FC = () => {
                   <td>{user.username}</td>
                   <td>
                     {editingUser?.id === user.id ? (
-                      <input 
-                        value={editForm.email} 
-                        onChange={e => setEditForm({...editForm, email: e.target.value})}
+                      <input
+                        value={editForm.email}
+                        onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
                         style={{ marginBottom: 0 }}
                       />
                     ) : (
@@ -320,9 +328,9 @@ const AdminPanel: React.FC = () => {
                   </td>
                   <td>
                     {editingUser?.id === user.id ? (
-                      <input 
-                        value={editForm.description} 
-                        onChange={e => setEditForm({...editForm, description: e.target.value})}
+                      <input
+                        value={editForm.description}
+                        onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
                         style={{ marginBottom: 0 }}
                       />
                     ) : (
@@ -335,15 +343,15 @@ const AdminPanel: React.FC = () => {
                   <td>
                     {editingUser?.id === user.id ? (
                       <>
-                        <button 
-                          onClick={handleSaveUser} 
+                        <button
+                          onClick={handleSaveUser}
                           className="btn btn-primary"
                           style={{ marginRight: '5px', padding: '5px 10px', fontSize: '12px' }}
                         >
                           Save
                         </button>
-                        <button 
-                          onClick={() => setEditingUser(null)} 
+                        <button
+                          onClick={() => setEditingUser(null)}
                           className="btn btn-secondary"
                           style={{ padding: '5px 10px', fontSize: '12px' }}
                         >
@@ -387,7 +395,15 @@ const AdminPanel: React.FC = () => {
           </div>
 
           {showAddRoleForm && (
-            <div style={{ padding: '20px', border: '1px solid #ddd', borderRadius: '4px', marginTop: '20px', marginBottom: '20px' }}>
+            <div
+              style={{
+                padding: '20px',
+                border: '1px solid #ddd',
+                borderRadius: '4px',
+                marginTop: '20px',
+                marginBottom: '20px',
+              }}
+            >
               <h3>Create New Role</h3>
               <form onSubmit={handleCreateRole}>
                 <input
@@ -453,4 +469,4 @@ const AdminPanel: React.FC = () => {
   )
 }
 
-export default AdminPanel
+export default AccessControlPanel
