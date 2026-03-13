@@ -31,7 +31,7 @@ const Home: React.FC = () => {
         }}
       >
         <h3>Available Actions</h3>
-        {user?.roles.includes('ROLE_ADMIN') && (
+        {user?.roles.includes('ROLE_SYSADMIN') && (
           <div style={{ marginTop: '20px' }}>
             <Link to="/accessControl" className="btn btn-primary">
               Access Control

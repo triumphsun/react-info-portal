@@ -32,7 +32,7 @@ public class UserManagementController {
     PasswordEncoder encoder;
 
     @GetMapping("/roles")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SYSADMIN')")
     public List<RoleDto> getAllRoles() {
         return roleRepository.findAll().stream()
                 .map(role -> new RoleDto(role.getId(), role.getName(), role.getDescription(), role.isEnabled()))
@@ -40,7 +40,7 @@ public class UserManagementController {
     }
 
     @PostMapping("/roles")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SYSADMIN')")
     public ResponseEntity<?> createRole(@RequestBody RoleDto roleDto) {
         if (roleRepository.findByName(roleDto.getName()).isPresent()) {
             return ResponseEntity.badRequest().body("Error: Role already exists!");
@@ -55,7 +55,7 @@ public class UserManagementController {
     }
 
     @PutMapping("/roles/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SYSADMIN')")
     public ResponseEntity<?> updateRole(@PathVariable Long id, @RequestBody RoleDto roleDto) {
         Role role = roleRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Error: Role not found."));
@@ -66,13 +66,13 @@ public class UserManagementController {
     }
 
     @GetMapping("/users")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SYSADMIN')")
     public List<UserDto> getAllUsers() {
         return userService.getAllUsers().stream().map(this::convertToDto).collect(Collectors.toList());
     }
 
     @PostMapping("/users")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SYSADMIN')")
     public ResponseEntity<?> createUser(@RequestBody UserDto userDto) {
         if (userService.findByEmail(userDto.getEmail()).isPresent()) {
             return ResponseEntity.badRequest().body("Error: Email is already in use!");
@@ -105,7 +105,7 @@ public class UserManagementController {
     }
 
     @PutMapping("/users/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SYSADMIN')")
     public ResponseEntity<?> updateUser(@PathVariable Long id, @RequestBody UserDto userDto) {
         User user = userService.findById(id)
                 .orElseThrow(() -> new RuntimeException("Error: User not found."));

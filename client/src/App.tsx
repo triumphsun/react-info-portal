@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { RootState } from './store'
 import Welcome from './pages/Welcome'
-import Home from './pages/Home.tsx'
+import Home from './pages/Home'
 import AccessControlPanel from './pages/AccessControlPanel'
 import ProtectedRoute from './components/ProtectedRoute'
 import Header from './components/Header'
@@ -25,7 +25,7 @@ function App() {
           <Route path="/home" element={<Home />} />
         </Route>
 
-        <Route element={<ProtectedRoute allowedRoles={['ROLE_ADMIN']} />}>
+        <Route element={<ProtectedRoute allowedRoles={['ROLE_SYSADMIN']} />}>
           <Route path="/accessControl" element={<AccessControlPanel />} />
         </Route>
       </Routes>

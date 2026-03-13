@@ -26,14 +26,14 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // 1. Ensure ROLE_ADMIN exists
-        Role adminRole = roleRepository.findByName("ROLE_ADMIN").orElseGet(() -> {
+        // 1. Ensure ROLE_SYSADMIN exists
+        Role sysAdminRole = roleRepository.findByName("ROLE_SYSADMIN").orElseGet(() -> {
             Role newRole = Role.builder()
-                    .name("ROLE_ADMIN")
+                    .name("ROLE_SYSADMIN")
                     .description("System Administrator Role")
                     .enabled(true)
                     .build();
-            System.out.println("Initializing ROLE_ADMIN...");
+            System.out.println("Initializing ROLE_SYSADMIN...");
             return roleRepository.save(newRole);
         });
 
@@ -45,7 +45,7 @@ public class DataInitializer implements CommandLineRunner {
                     .email("admin@example.com")
                     .description("System Default Admin")
                     .enabled(true)
-                    .roles(new HashSet<>(Collections.singletonList(adminRole)))
+                    .roles(new HashSet<>(Collections.singletonList(sysAdminRole)))
                     .build();
 
             userRepository.save(admin);
